@@ -175,3 +175,5 @@ npm run make-admin -- someone@example.com
 
 Request statuses can only change along these paths:
 `pending → approved / rejected / cancelled`, `approved → active / cancelled`, `active → completed`.
+
+Project documentation update.
