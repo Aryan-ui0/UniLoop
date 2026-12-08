@@ -46,10 +46,13 @@ if not errorlevel 1 (
 )
 echo  [OK] server\.env found
 
-REM --- 3. Install packages the first time (or if a folder was deleted) ---
+REM --- 3. Install packages the first time, or when new ones were added ---
 if not exist "node_modules" goto install
 if not exist "server\node_modules" goto install
 if not exist "client\node_modules" goto install
+REM Also install again if a package.json lists a package that is not installed yet
+node scripts\check-deps.js
+if errorlevel 1 goto install
 echo  [OK] Packages already installed
 goto start
 
