@@ -27,6 +27,7 @@ export default function Register() {
         return "";
     }
 
+    // event is a SyntheticBaseEvent (React's cross-browser event wrapper).
     async function handleSubmit(event) {
         event.preventDefault();
 

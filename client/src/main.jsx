@@ -6,6 +6,9 @@ import App from "./App.jsx";
 import { AuthProvider } from "./context/AuthContext.jsx";
 import "./index.css";
 
+// Entry point. React builds a Virtual DOM from these components and only
+// updates the parts of the real page that actually change.
+// BrowserRouter enables React Router DOM; AuthProvider shares login state (Context API).
 createRoot(document.getElementById("root")).render(
     <StrictMode>
         <BrowserRouter>

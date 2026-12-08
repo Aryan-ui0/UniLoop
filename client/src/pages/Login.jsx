@@ -9,6 +9,7 @@ export default function Login() {
     const location = useLocation();
     const goTo = (location.state && location.state.from) || "/";
 
+    // Controlled inputs: useState holds each field's value, onChange updates it.
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
@@ -16,6 +17,9 @@ export default function Login() {
 
     if (user) return <Navigate to={goTo} replace />;
 
+    // "event" is React's SyntheticBaseEvent: a wrapper around the browser's
+    // native submit event that works the same in every browser.
+    // preventDefault() stops the page from reloading so React can handle the form.
     async function handleSubmit(event) {
         event.preventDefault();
         setError("");

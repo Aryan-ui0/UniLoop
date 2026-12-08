@@ -1,10 +1,14 @@
 import { Link } from "react-router-dom";
 import ItemImage from "./ItemImage.jsx";
+import RequestActions from "./RequestActions.jsx";
 import { STATUS_LABELS, countDays, formatDate, formatPrice } from "../utils.js";
 
 // One rental request. "person" is the other side: the requester when
 // you're the owner, or the owner when you made the request.
-export default function RequestCard({ request, personLabel, person, children }) {
+// onStatusChange is only given on My Listings; RequestCard does not use it,
+// it just passes it down to RequestActions (props drilling).
+// children lets a page put its own buttons inside the card (used on My Requests).
+export default function RequestCard({ request, personLabel, person, onStatusChange, children }) {
     const item = request.item;
     const days = countDays(request.startDate, request.endDate);
 
@@ -43,7 +47,12 @@ export default function RequestCard({ request, personLabel, person, children }) 
 
                 {request.message && <p className="request-message">“{request.message}”</p>}
 
-                {children && <div className="request-actions">{children}</div>}
+                {(children || onStatusChange) && (
+                    <div className="request-actions">
+                        {onStatusChange && <RequestActions request={request} onStatusChange={onStatusChange} />}
+                        {children}
+                    </div>
+                )}
             </div>
         </div>
     );

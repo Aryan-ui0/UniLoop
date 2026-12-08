@@ -3,6 +3,9 @@ import { api, getToken, setToken } from "../api.js";
 
 // Shares the logged-in user with every component, so any page can
 // call useAuth() instead of passing the user down through props.
+// Context API: AuthProvider (in main.jsx) wraps the whole app and shares the
+// logged-in user. Any component can read it with useAuth() -> useContext(),
+// so we don't have to drill "user" down through props on every page.
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {

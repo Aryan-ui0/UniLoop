@@ -103,3 +103,25 @@ pending ──approve──> approved ──handed over──> active ──retu
 - **Why hash and not encrypt passwords?** Hashing is one-way, so even we can't recover a password. bcrypt adds a salt and is slow on purpose, to resist brute-force attacks.
 - **What happens if two people approve at the same time?** The server checks for overlaps again when approving. For production you would add a database transaction or a unique booking lock.
 - **What's still missing for production?** Email notifications, reviews, cloud image storage (e.g. Cloudinary or S3), rate limiting, tests in CI, and HTTPS deployment.
+
+## 10. Evaluation 3: React syllabus map
+
+| Syllabus topic | Where to show it |
+|---|---|
+| **Babel** | `client/vite.config.js`: `@rolldown/plugin-babel` with `@babel/preset-react` turns JSX (`<ItemCard item={item} />`) into plain JavaScript (`jsx(ItemCard, { item })`) at build time. Browsers can't read JSX directly. |
+| **Component-based architecture** | The UI is built from small components in `client/src/components/` (`Navbar`, `Footer`, `ItemCard`, `RequestCard`, `RequestActions`, `ItemForm`, `ItemImage`, `ProtectedRoute`) put together into pages in `client/src/pages/`. |
+| **Reusability** | `ItemCard` is used on Home and My Listings. `RequestCard` is used on My Listings and My Requests. `ItemForm` handles both "add" and "edit". `AuthLayout` wraps both Login and Register. |
+| **Virtual DOM / fast performance** | When state changes (for example, typing in the search box on Home), React re-renders the components into a Virtual DOM, compares it with the previous one, and updates only the changed parts of the real page. `key={item._id}` in lists helps React match items. |
+| **Hooks** | `useState` (form fields, lists, loading, tabs), `useEffect` (load data when a page opens; debounced search on Home), `useRef` (scroll to the form in My Listings), `useContext` (via `useAuth()`), plus the router hooks `useParams`, `useNavigate` and `useLocation`. |
+| **More functionality** | The large React ecosystem: React Router for pages, the Context API for shared state, and the Vite/Babel build tooling. |
+| **React Forms / SyntheticBaseEvent** | `Login.jsx`, `Register.jsx` and `ItemForm.jsx` are controlled forms: `value={email}` with `onChange={(e) => setEmail(e.target.value)}`. `handleSubmit(event)` receives a **SyntheticBaseEvent**, React's cross-browser wrapper around the native event. `event.preventDefault()` stops the page reloading. |
+| **Props** | `ItemCard` receives `item` (and `children` for the buttons). `RequestCard` receives `request`, `personLabel`, `person`. `ItemForm` receives `item`, `onSaved`, `onCancel` (child to parent communication through callback props). |
+| **Props drilling** | `MyListings` creates `changeStatus`, passes it as `onStatusChange` to `RequestCard`, and `RequestCard` passes it down again to `RequestActions`, which actually uses it on the Approve/Reject buttons. `RequestCard` itself never uses the prop; it only hands it on. |
+| **Context API + useContext** | `client/src/context/AuthContext.jsx`: `createContext()`, then `AuthProvider` (wraps the app in `main.jsx`) shares `user`, `login`, `register`, `logout`. `useAuth()` calls `useContext(AuthContext)` so `Navbar`, `Login`, `ItemDetail`, `ProtectedRoute` and others read the user directly, **with no props drilling**. |
+| **React Router DOM** | `BrowserRouter` in `main.jsx`; `Routes`/`Route` in `App.jsx` (including the dynamic `/items/:id` and the catch-all `*` NotFound); `Link`/`NavLink` for navigation without page reloads; `Navigate` + `Outlet` in `ProtectedRoute` to guard logged-in pages; `useParams` reads `:id` in `ItemDetail`; `useNavigate` redirects after login or delete. |
+
+**Likely questions:**
+
+- **Props drilling vs Context?** Drilling is fine for one or two levels, like `onStatusChange`. For data that almost every component needs, like the logged-in user, Context avoids passing it through every layer.
+- **Why is `e.preventDefault()` needed?** A normal HTML form submit reloads the page. We want React to send the data with `fetch` and update the state instead.
+- **Why the `[]` in `useEffect(() => { load(); }, [])`?** The empty dependency array means "run once after the first render", which is where we fetch data.

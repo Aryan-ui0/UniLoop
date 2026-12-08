@@ -115,20 +115,13 @@ export default function MyListings() {
                     {shown.length === 0 && <p className="empty-line">Nothing here right now.</p>}
 
                     {shown.map((r) => (
-                        <RequestCard key={r._id} request={r} personLabel="Requested by" person={r.requester}>
-                            {r.status === "pending" && (
-                                <>
-                                    <button onClick={() => changeStatus(r, "approved")}>Approve</button>
-                                    <button className="delete-button" onClick={() => changeStatus(r, "rejected")}>Reject</button>
-                                </>
-                            )}
-                            {r.status === "approved" && (
-                                <button onClick={() => changeStatus(r, "active")}>Mark handed over</button>
-                            )}
-                            {r.status === "active" && (
-                                <button onClick={() => changeStatus(r, "completed")}>Mark returned</button>
-                            )}
-                        </RequestCard>
+                        <RequestCard
+                            key={r._id}
+                            request={r}
+                            personLabel="Requested by"
+                            person={r.requester}
+                            onStatusChange={changeStatus} // drilled: MyListings -> RequestCard -> RequestActions
+                        />
                     ))}
                 </div>
             </section>
