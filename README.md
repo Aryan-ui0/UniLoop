@@ -175,3 +175,12 @@ npm run make-admin -- someone@example.com
 
 Request statuses can only change along these paths:
 `pending → approved / rejected / cancelled`, `approved → active / cancelled`, `active → completed`.
+## React Application Architecture
+
+The UniLoop frontend is built using React.
+
+- main.jsx initializes the React application.
+- App.jsx manages application routes.
+- AuthContext manages authentication state.
+- ProtectedRoute restricts access to authenticated users.
+- BrowserRouter enables client-side navigation.
