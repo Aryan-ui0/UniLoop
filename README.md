@@ -177,6 +177,8 @@ Request statuses can only change along these paths:
 `pending → approved / rejected / cancelled`, `approved → active / cancelled`, `active → completed`.
 ## React Application Architecture
 
+## React Application Architecture
+
 The UniLoop frontend is built using React.
 
 - main.jsx initializes the React application.
